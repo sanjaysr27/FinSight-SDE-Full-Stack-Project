@@ -1,11 +1,16 @@
-from fastapi import FastAPI, HTTPException, status
+from fastapi import FastAPI, HTTPException, status, Depends
 from pydantic import BaseModel, Field, ConfigDict
+from sqlalchemy.orm import Session
+from sqlalchemy import select
+
+from .database import get_db
+from .models import Portfolio
 
 
 app = FastAPI(
     title="FinSight API",
     description="Backend API for the FinSight portfolio analytics platform",
-    version="0.2.0",
+    version="0.3.0",
     openapi_tags=[
         {
             "name": "General",
@@ -17,7 +22,6 @@ app = FastAPI(
         }
     ]
 )
-
 
 # -----------------------------
 # Pydantic Models
@@ -46,14 +50,6 @@ class PortfolioResponse(BaseModel):
 
 
 # -----------------------------
-# Temporary In-Memory Storage
-# -----------------------------
-
-portfolios: dict[int, dict] = {}
-next_portfolio_id = 1
-
-
-# -----------------------------
 # API Endpoints
 # -----------------------------
 
@@ -73,17 +69,18 @@ def health_check():
     status_code=status.HTTP_201_CREATED,
     tags=["Portfolios"]
 )
-def create_portfolio(portfolio: PortfolioCreate):
-    global next_portfolio_id
+def create_portfolio(
+    portfolio: PortfolioCreate,
+    db: Session = Depends(get_db)
+):
+    new_portfolio = Portfolio(
+        name=portfolio.name,
+        description=portfolio.description
+    )
 
-    new_portfolio = {
-        "id": next_portfolio_id,
-        "name": portfolio.name,
-        "description": portfolio.description
-    }
-
-    portfolios[next_portfolio_id] = new_portfolio
-    next_portfolio_id += 1
+    db.add(new_portfolio)
+    db.commit()
+    db.refresh(new_portfolio)
 
     return new_portfolio
 
@@ -93,8 +90,9 @@ def create_portfolio(portfolio: PortfolioCreate):
     response_model=list[PortfolioResponse],
     tags=["Portfolios"]
 )
-def get_portfolios():
-    return list(portfolios.values())
+def get_portfolios(db: Session = Depends(get_db)):
+    portfolios = db.scalars(select(Portfolio)).all()
+    return portfolios
 
 
 @app.get(
@@ -102,8 +100,11 @@ def get_portfolios():
     response_model=PortfolioResponse,
     tags=["Portfolios"]
 )
-def get_portfolio(portfolio_id: int):
-    portfolio = portfolios.get(portfolio_id)
+def get_portfolio(
+    portfolio_id: int,
+    db: Session = Depends(get_db)
+):
+    portfolio = db.get(Portfolio, portfolio_id)
 
     if portfolio is None:
         raise HTTPException(
@@ -119,8 +120,12 @@ def get_portfolio(portfolio_id: int):
     response_model=PortfolioResponse,
     tags=["Portfolios"]
 )
-def update_portfolio(portfolio_id: int, updated_data: PortfolioUpdate):
-    portfolio = portfolios.get(portfolio_id)
+def update_portfolio(
+    portfolio_id: int,
+    updated_data: PortfolioUpdate,
+    db: Session = Depends(get_db)
+):
+    portfolio = db.get(Portfolio, portfolio_id)
 
     if portfolio is None:
         raise HTTPException(
@@ -143,7 +148,10 @@ def update_portfolio(portfolio_id: int, updated_data: PortfolioUpdate):
                 detail=f"{field} cannot be null"
             )
 
-        portfolio[field] = value
+        setattr(portfolio, field, value)
+
+    db.commit()
+    db.refresh(portfolio)
 
     return portfolio
 
@@ -153,12 +161,19 @@ def update_portfolio(portfolio_id: int, updated_data: PortfolioUpdate):
     status_code=status.HTTP_204_NO_CONTENT,
     tags=["Portfolios"]
 )
-def delete_portfolio(portfolio_id: int):
-    if portfolio_id not in portfolios:
+def delete_portfolio(
+    portfolio_id: int,
+    db: Session = Depends(get_db)
+):
+    portfolio = db.get(Portfolio, portfolio_id)
+
+    if portfolio is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Portfolio not found"
         )
 
-    del portfolios[portfolio_id]
+    db.delete(portfolio)
+    db.commit()
+
     return None
