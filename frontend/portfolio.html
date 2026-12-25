@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinSight | Portfolios</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <h2 class="logo">FinSight</h2>
+
+            <nav>
+                <a href="index.html">Dashboard</a>
+                <a href="portfolio.html" class="active">Portfolios</a>
+                <a href="analytics.html">Analytics</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <h1>Portfolio Management</h1>
+                <p>Create and manage your investment portfolios.</p>
+            </header>
+
+            <section class="content-section">
+                <h2>Create a Portfolio</h2>
+
+                <form id="portfolio-form">
+
+                    <div class="form-group">
+                        <label for="portfolio-name">Portfolio Name</label>
+                        <input
+                            type="text"
+                            id="portfolio-name"
+                            name="name"
+                            placeholder="e.g. Long-term Investments"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="portfolio-description">Description</label>
+                        <textarea
+                            id="portfolio-description"
+                            name="description"
+                            placeholder="Describe your portfolio..."
+                            maxlength="500"
+                        ></textarea>
+                    </div>
+
+                    <button type="submit">Create Portfolio</button>
+
+                </form>
+            </section>
+
+            <section class="content-section">
+                <h2>Your Portfolios</h2>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="portfolio-table-body">
+                            <tr>
+                                <td colspan="4">No portfolios to display yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
