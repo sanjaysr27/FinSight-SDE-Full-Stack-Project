@@ -348,7 +348,7 @@ before applying them to an environment containing valuable data.
 - [x] React and Vite setup
 - [x] Modular backend architecture
 - [x] Alembic database migrations
-- [ ] React Router and reusable frontend components
+- [x] React Router and reusable frontend components
 - [ ] GitHub Actions continuous integration
 - [ ] User authentication and JWT
 - [ ] Portfolio ownership and authorisation
