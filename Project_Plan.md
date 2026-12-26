@@ -82,15 +82,15 @@ Save each day’s five answers in `notes/YYYY-MM-DD.md`. Mark the scorecard only
 ### Implementations / coding / tests / commits
 - [x] Verify a Vite-compatible Node.js LTS and npm. Scaffold React with JavaScript in a temporary directory, then merge into `frontend/` after preserving the three original pages under `frontend/legacy/`. Reuse the shared CSS.
 - [x] Ignore node_modules, dist and local environment files. Commit package.json and package-lock.json. Verify `npm run dev` and `npm run build`.
-- [ ] Run the current app against the local PostgreSQL database and verify all five existing portfolio endpoints.
-- [ ] Decide and implement consistent `PUT`/`PATCH` semantics. Prefer true replacement for `PUT` and a separate `PATCH` endpoint for partial updates.
-- [ ] Reject blank and whitespace-only portfolio names; preserve the intended behaviour for an omitted description versus an explicit `null` description.
-- [ ] Use named FastAPI status constants consistently, including 422 responses.
-- [ ] Make SQLAlchemy SQL echo configurable and default it off outside local debugging.
-- [ ] Add pytest coverage for create, list, get-by-ID, update, delete, validation failures, missing IDs, and empty updates.
-- [ ] Use an isolated test database/session override; tests must not damage development data.
-- [ ] Run the full test suite and `git diff --check`.
-- [ ] Make meaningful commits for API semantics/validation, tests, and configuration/docs; push the branch.
+- [x] Run the current app against the local PostgreSQL database and verify all five existing portfolio endpoints.
+- [x] Decide and implement consistent `PUT`/`PATCH` semantics. Prefer true replacement for `PUT` and a separate `PATCH` endpoint for partial updates.
+- [x] Reject blank and whitespace-only portfolio names; preserve the intended behaviour for an omitted description versus an explicit `null` description.
+- [x] Use named FastAPI status constants consistently, including 422 responses.
+- [x] Make SQLAlchemy SQL echo configurable and default it off outside local debugging.
+- [x] Add pytest coverage for create, list, get-by-ID, update, delete, validation failures, missing IDs, and empty updates.
+- [x] Use an isolated test database/session override; tests must not damage development data.
+- [x] Run the full test suite and `git diff --check`.
+- [x] Make meaningful commits for API semantics/validation, tests, and configuration/docs; push the branch.
 
 **Gate** — CRUD tests pass against a clean test database; validation and missing-resource cases return the intended status codes; development startup still works.
 
