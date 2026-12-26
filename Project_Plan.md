@@ -24,11 +24,11 @@
 
 ### Not present in the ZIP / still pending
 
-- [ ] Automated tests: `tests/` contains only `.gitkeep`.
-- [ ] `PATCH` endpoint. The current `PUT` uses `exclude_unset=True`, so its behaviour is partial-update-like; settle the semantics and test them. Keep `PUT` as replacement and add `PATCH` for partial changes, or explicitly document and consistently choose another contract.
-- [ ] Reject whitespace-only portfolio names (a one-character space currently satisfies `min_length=1`).
-- [ ] Alembic migrations; the current database setup relies on `create_all()`.
-- [ ] Backend routers/schemas/services split; the API and Pydantic classes currently live in `main.py`.
+- [x] Automated tests: `tests/` contains only `.gitkeep`.
+- [x] `PATCH` endpoint. The current `PUT` uses `exclude_unset=True`, so its behaviour is partial-update-like; settle the semantics and test them. Keep `PUT` as replacement and add `PATCH` for partial changes, or explicitly document and consistently choose another contract.
+- [x] Reject whitespace-only portfolio names (a one-character space currently satisfies `min_length=1`).
+- [x] Alembic migrations; the current database setup relies on `create_all()`.
+- [x] Backend routers/schemas/services split; the API and Pydantic classes currently live in `main.py`.
 - [ ] GitHub Actions CI workflow.
 - [ ] User model, password hashing, JWT authentication, and portfolio ownership.
 - [ ] Instruments and transactions data model/API.
@@ -120,15 +120,15 @@ Save each day’s five answers in `notes/YYYY-MM-DD.md`. Mark the scorecard only
 ### Implementations / coding / tests / commits
 - [ ] Create a shared sidebar and layout, then route Dashboard, Portfolios and Analytics with React Router. Check navigation at desktop and mobile widths.
 - [ ] Add a frontend CI job using `npm ci` and `npm run build` in `frontend/`.
-- [ ] Create a clear backend structure for routers, schemas, services, models, and database configuration.
-- [ ] Move portfolio endpoints out of `main.py` into a portfolio router without changing their public behaviour.
-- [ ] Move Pydantic request/response models into schemas.
-- [ ] Put reusable business rules in a service layer; keep route handlers thin.
-- [ ] Add Alembic and configure it to read the project's database URL and SQLAlchemy metadata.
-- [ ] Create and inspect the initial migration for the existing portfolio table.
-- [ ] Verify a fresh empty database can be created entirely by applying migrations; stop relying on `create_all()` as the production schema-management path.
+- [x] Create a clear backend structure for routers, schemas, services, models, and database configuration.
+- [x] Move portfolio endpoints out of `main.py` into a portfolio router without changing their public behaviour.
+- [x] Move Pydantic request/response models into schemas.
+- [x] Put reusable business rules in a service layer; keep route handlers thin.
+- [x] Add Alembic and configure it to read the project's database URL and SQLAlchemy metadata.
+- [x] Create and inspect the initial migration for the existing portfolio table.
+- [x] Verify a fresh empty database can be created entirely by applying migrations; stop relying on `create_all()` as the production schema-management path.
 - [ ] Add a GitHub Actions workflow that installs dependencies and runs pytest.
-- [ ] Test both a clean migration and an upgrade from the current schema.
+- [x] Test both a clean migration and an upgrade from the current schema.
 - [ ] Commit the refactor, migration setup, tests, and CI separately; push and confirm CI is green.
 
 **Gate** — a fresh database builds from Alembic migrations and the GitHub Actions test workflow passes.
