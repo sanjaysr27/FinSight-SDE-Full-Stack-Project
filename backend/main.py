@@ -1,5 +1,5 @@
 from fastapi import FastAPI, HTTPException, status, Depends
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import BaseModel, Field, ConfigDict, field_validator
 from sqlalchemy.orm import Session
 from sqlalchemy import select
 
@@ -33,12 +33,34 @@ class PortfolioCreate(BaseModel):
     name: str = Field(min_length=1, max_length=100)
     description: str | None = Field(default=None, max_length=500)
 
+    @field_validator("name", mode="before")
+    @classmethod
+    def validate_name(cls, value):
+        if isinstance(value, str):
+            return value.strip()
+        return value
+
 
 class PortfolioUpdate(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    name: str | None = Field(default=None, min_length=1, max_length=100)
-    description: str | None = Field(default=None, max_length=500)
+    name: str | None = Field(
+        default=None,
+        min_length=1,
+        max_length=100
+    )
+
+    description: str | None = Field(
+        default=None,
+        max_length=500
+    )
+
+    @field_validator("name", mode="before")
+    @classmethod
+    def validate_name(cls, value):
+        if isinstance(value, str):
+            return value.strip()
+        return value
 
 
 class PortfolioResponse(BaseModel):
@@ -47,7 +69,6 @@ class PortfolioResponse(BaseModel):
     id: int
     name: str
     description: str | None = None
-
 
 # -----------------------------
 # API Endpoints
@@ -118,6 +139,34 @@ def get_portfolio(
 @app.put(
     "/portfolios/{portfolio_id}",
     response_model=PortfolioResponse,
+    status_code=status.HTTP_200_OK,
+    tags=["Portfolios"]
+)
+def replace_portfolio(
+    portfolio_id: int,
+    portfolio_data: PortfolioCreate,
+    db: Session = Depends(get_db)
+):
+    portfolio = db.get(Portfolio, portfolio_id)
+
+    if portfolio is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Portfolio not found"
+        )
+
+    portfolio.name = portfolio_data.name
+    portfolio.description = portfolio_data.description
+
+    db.commit()
+    db.refresh(portfolio)
+
+    return portfolio
+
+@app.patch(
+    "/portfolios/{portfolio_id}",
+    response_model=PortfolioResponse,
+    status_code=status.HTTP_200_OK,
     tags=["Portfolios"]
 )
 def update_portfolio(
@@ -144,7 +193,7 @@ def update_portfolio(
     for field, value in changes.items():
         if value is None:
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                 detail=f"{field} cannot be null"
             )
 
@@ -154,7 +203,6 @@ def update_portfolio(
     db.refresh(portfolio)
 
     return portfolio
-
 
 @app.delete(
     "/portfolios/{portfolio_id}",

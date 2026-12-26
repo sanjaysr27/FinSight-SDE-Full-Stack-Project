@@ -13,7 +13,9 @@ if not DATABASE_URL:
     raise ValueError("DATABASE_URL is not configured in .env")
 
 # Create database engine
-engine = create_engine(DATABASE_URL, echo=True)
+SQL_ECHO = os.getenv("SQL_ECHO", "false").strip().lower() == "true"
+
+engine = create_engine(DATABASE_URL, echo=SQL_ECHO)
 
 # Create database sessions
 SessionLocal = sessionmaker(
