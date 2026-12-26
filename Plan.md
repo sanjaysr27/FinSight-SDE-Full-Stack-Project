@@ -22,7 +22,7 @@
 
 ### Not present in the ZIP / still pending
 
-- [ ] Automated tests: `tests/` contains only `.gitkeep`.
+- [x] Automated tests: `tests/` contains only `.gitkeep`.
 - [ ] `PATCH` endpoint. The current `PUT` uses `exclude_unset=True`, so its behaviour is partial-update-like; settle the semantics and test them. Keep `PUT` as replacement and add `PATCH` for partial changes, or explicitly document and consistently choose another contract.
 - [ ] Reject whitespace-only portfolio names (a one-character space currently satisfies `min_length=1`).
 - [ ] Alembic migrations; the current database setup relies on `create_all()`.
