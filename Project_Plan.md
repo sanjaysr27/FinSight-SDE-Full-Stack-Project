@@ -118,7 +118,7 @@ Save each day’s five answers in `notes/YYYY-MM-DD.md`. Mark the scorecard only
 - [ ] Convert a sidebar link to JSX and explain props and client-side routing.
 
 ### Implementations / coding / tests / commits
-- [ ] Create a shared sidebar and layout, then route Dashboard, Portfolios and Analytics with React Router. Check navigation at desktop and mobile widths.
+- [x] Create a shared sidebar and layout, then route Dashboard, Portfolios and Analytics with React Router. Check navigation at desktop and mobile widths.
 - [ ] Add a frontend CI job using `npm ci` and `npm run build` in `frontend/`.
 - [x] Create a clear backend structure for routers, schemas, services, models, and database configuration.
 - [x] Move portfolio endpoints out of `main.py` into a portfolio router without changing their public behaviour.
