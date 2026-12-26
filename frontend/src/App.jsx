@@ -1,51 +1,33 @@
+import { Routes, Route, Navigate } from 'react-router'
+
+import AppLayout from './layouts/AppLayout.jsx'
+
+import Dashboard from './pages/Dashboard.jsx'
+import Portfolios from './pages/Portfolios.jsx'
+import Analytics from './pages/Analytics.jsx'
+
 function App() {
   return (
-    <div className="app-container">
+    <Routes>
+      <Route path="/" element={<AppLayout />}>
+        <Route index element={<Dashboard />} />
 
-      <aside className="sidebar">
-        <h2 className="logo">FinSight</h2>
+        <Route
+          path="portfolios"
+          element={<Portfolios />}
+        />
 
-        <nav>
-          <a href="/" className="active">Dashboard</a>
-          <a href="/legacy/portfolio.html">Portfolios</a>
-          <a href="/legacy/analytics.html">Analytics</a>
-        </nav>
-      </aside>
+        <Route
+          path="analytics"
+          element={<Analytics />}
+        />
 
-      <main className="main-content">
-
-        <header className="topbar">
-          <h1>Dashboard</h1>
-          <p>Welcome to FinSight</p>
-        </header>
-
-        <section className="summary-cards">
-
-          <div className="card">
-            <h3>Total Portfolio Value</h3>
-            <p>₹0.00</p>
-          </div>
-
-          <div className="card">
-            <h3>Total Investment</h3>
-            <p>₹0.00</p>
-          </div>
-
-          <div className="card">
-            <h3>Total Returns</h3>
-            <p>₹0.00</p>
-          </div>
-
-        </section>
-
-        <section className="portfolio-overview">
-          <h2>Your Portfolios</h2>
-          <p>Your portfolio overview will appear here.</p>
-        </section>
-
-      </main>
-
-    </div>
+        <Route
+          path="*"
+          element={<Navigate to="/" replace />}
+        />
+      </Route>
+    </Routes>
   )
 }
 
