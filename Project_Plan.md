@@ -80,8 +80,8 @@ Save each day’s five answers in `notes/YYYY-MM-DD.md`. Mark the scorecard only
 - [ ] Explain what runs in Node.js during development and what runs in the browser.
 
 ### Implementations / coding / tests / commits
-- [ ] Verify a Vite-compatible Node.js LTS and npm. Scaffold React with JavaScript in a temporary directory, then merge into `frontend/` after preserving the three original pages under `frontend/legacy/`. Reuse the shared CSS.
-- [ ] Ignore node_modules, dist and local environment files. Commit package.json and package-lock.json. Verify `npm run dev` and `npm run build`.
+- [x] Verify a Vite-compatible Node.js LTS and npm. Scaffold React with JavaScript in a temporary directory, then merge into `frontend/` after preserving the three original pages under `frontend/legacy/`. Reuse the shared CSS.
+- [x] Ignore node_modules, dist and local environment files. Commit package.json and package-lock.json. Verify `npm run dev` and `npm run build`.
 - [ ] Run the current app against the local PostgreSQL database and verify all five existing portfolio endpoints.
 - [ ] Decide and implement consistent `PUT`/`PATCH` semantics. Prefer true replacement for `PUT` and a separate `PATCH` endpoint for partial updates.
 - [ ] Reject blank and whitespace-only portfolio names; preserve the intended behaviour for an omitted description versus an explicit `null` description.
