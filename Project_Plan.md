@@ -158,11 +158,11 @@ Save each day’s five answers in `notes/YYYY-MM-DD.md`. Mark the scorecard only
 - [ ] Explain controlled inputs and form submission in React.
 
 ### Implementations / coding / tests / commits
-- [ ] Build controlled signup and login forms in React. Match field names to the FastAPI schemas and keep passwords out of logs and persistent storage.
-- [ ] Add a `User` SQLAlchemy model and an Alembic migration.
-- [ ] Add signup and login request/response schemas with validation.
-- [ ] Hash passwords with Argon2 using `pwdlib`; never store or log plaintext passwords.
-- [ ] Implement signup and login endpoints; return a short-lived access JWT on successful login.
+- [x] Build controlled signup and login forms in React. Match field names to the FastAPI schemas and keep passwords out of logs and persistent storage.
+- [x] Add a `User` SQLAlchemy model and an Alembic migration.
+- [x] Add signup and login request/response schemas with validation.
+- [x] Hash passwords with Argon2 using `pwdlib`; never store or log plaintext passwords.
+- [x] Implement signup and login endpoints; return a short-lived access JWT on successful login.
 - [ ] Add an authenticated-user dependency that verifies the token and resolves the current user.
 - [ ] Add `user_id` ownership to portfolios and migrate existing data safely (define a development-data migration/cleanup strategy).
 - [ ] Scope list/get/update/delete portfolio operations to the authenticated owner.
