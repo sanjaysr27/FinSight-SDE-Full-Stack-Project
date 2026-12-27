@@ -1,17 +1,23 @@
 import os
+import subprocess
+import sys
+from pathlib import Path
 
 import pytest
+
 from dotenv import load_dotenv
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import make_url
 from sqlalchemy.orm import Session
 
-from backend.database import Base, get_db
+from backend.database import get_db
 from backend.main import app
 
 
-load_dotenv()
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+load_dotenv(PROJECT_ROOT / ".env")
 
 TEST_DATABASE_URL = os.getenv("TEST_DATABASE_URL")
 
@@ -30,24 +36,38 @@ test_engine = create_engine(
 
 @pytest.fixture(scope="session", autouse=True)
 def setup_database():
-    with test_engine.connect() as connection:
-        database_name = connection.scalar(
-            text("SELECT current_database()")
+
+    try:
+        with test_engine.connect() as connection:
+
+            database_name = connection.scalar(
+                text("SELECT current_database()")
+            )
+
+            if database_name != "finsight_test":
+                raise RuntimeError("Incorrect test database")
+
+        subprocess.run(
+            [sys.executable, "-m", "alembic", "upgrade", "head"],
+            cwd=PROJECT_ROOT,
+            env={
+                **os.environ,
+                "DATABASE_URL": TEST_DATABASE_URL
+            },
+            check=True
         )
 
-        if database_name != "finsight_test":
-            raise RuntimeError("Incorrect test database")
+        yield
 
-    Base.metadata.create_all(bind=test_engine)
-
-    yield
-
-    test_engine.dispose()
+    finally:
+        test_engine.dispose()
 
 
 @pytest.fixture
 def db_session():
+
     with test_engine.connect() as connection:
+
         transaction = connection.begin()
 
         session = Session(
@@ -57,6 +77,7 @@ def db_session():
 
         try:
             yield session
+
         finally:
             session.close()
             transaction.rollback()
@@ -64,6 +85,7 @@ def db_session():
 
 @pytest.fixture
 def client(db_session):
+
     def override_get_db():
         yield db_session
 
@@ -72,5 +94,6 @@ def client(db_session):
     try:
         with TestClient(app) as test_client:
             yield test_client
+
     finally:
         app.dependency_overrides.pop(get_db, None)
