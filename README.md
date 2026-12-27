@@ -1,5 +1,7 @@
 # FinSight — Portfolio Analytics Platform
 
+[![FinSight CI](https://github.com/sanjaysr27/FinSight-SDE-Full-Stack-Project/actions/workflows/ci.yml/badge.svg)](https://github.com/sanjaysr27/FinSight-SDE-Full-Stack-Project/actions/workflows/ci.yml)
+
 FinSight is a full-stack investment portfolio management and analytics
 platform built using FastAPI, React and PostgreSQL.
 
